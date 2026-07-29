@@ -823,96 +823,70 @@
     Highest badge per path only
 </p>
 
-<div class="accordion accordion-flush mb-3" id="badgeGuideAccordion">
+<div class="d-flex align-items-center justify-content-between gap-3 flex-wrap mb-3">
 
-    <div class="accordion-item bg-transparent border-secondary">
+    <div>
+        <div class="small text-soft text-uppercase letter-space fw-bold mb-1">
+            Badge Collection
+        </div>
 
-        <h2 class="accordion-header">
+        <h2 class="h3 fw-bold mb-0">Your Earned Badges</h2>
 
-            <button class="accordion-button collapsed bg-dark text-light shadow-none py-2"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#badgeGuide"
-                    aria-expanded="false">
+        <div class="small text-soft mt-1">
+            Highest badge per path only.
+        </div>
+    </div>
 
-                <i class="bi bi-patch-question me-2 text-warning"></i>
-                Badge Guide
+    <button class="btn btn-outline-light rounded-pill px-3"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#badgeGuide">
 
-            </button>
+        <i class="bi bi-patch-question-fill me-1"></i>
+        Badge Guide
 
-        </h2>
+    </button>
 
-        <div id="badgeGuide"
-             class="accordion-collapse collapse"
-             data-bs-parent="#badgeGuideAccordion">
+</div>
 
-            <div class="accordion-body small">
+<div class="collapse mb-3" id="badgeGuide">
 
-                <div class="row g-3">
+    <div class="soft-panel p-3">
 
-                    <div class="col-md-6">
+        <div class="fw-bold mb-2">
+            <i class="bi bi-patch-question-fill section-icon me-2"></i>
+            Badge Progression
+        </div>
 
-                        <h6><i class="bi bi-trophy-fill text-warning me-2"></i>Wins</h6>
+        <p class="small text-soft mb-3">
+            Players earn the highest badge reached in each category.
+        </p>
 
-                        <ul class="mb-3">
-                            <li>First Victory - 1</li>
-                            <li>Victory Scout - 25</li>
-                            <li>Victory Veteran - 75</li>
-                            <li>Victory Hero - 200</li>
-                            <li>Victory Champion - 500</li>
-                            <li>Victory Legend - 1000</li>
-                        </ul>
+        <div class="d-flex flex-wrap gap-2 mb-2">
+            <span class="token">
+                <i class="bi bi-trophy-fill section-icon"></i>
+                Wins: 1 / 25 / 75 / 200 / 500 / 1000
+            </span>
 
-                        <h6><i class="bi bi-gem text-info me-2"></i>Crown Wins</h6>
+            <span class="token">
+                <i class="bi bi-gem section-icon"></i>
+                Crowns: 10 / 40 / 100 / 250 / 500
+            </span>
 
-                        <ul class="mb-3">
-                            <li>Crown Collector - 10</li>
-                            <li>Crown Hunter - 40</li>
-                            <li>Crown Warrior - 100</li>
-                            <li>Crown Champion - 250</li>
-                            <li>Crown Legend - 500</li>
-                        </ul>
+            <span class="token">
+                <i class="bi bi-crosshair section-icon"></i>
+                Elims: 500 / 1500 / 3000 / 6000 / 10000 / 15000
+            </span>
 
-                        <h6><i class="bi bi-crosshair text-danger me-2"></i>Eliminations</h6>
+            <span class="token">
+                <i class="bi bi-controller section-icon"></i>
+                Matches: 50 / 150 / 300 / 600 / 1000
+            </span>
 
-                        <ul>
-                            <li>Rookie Shooter - 500</li>
-                            <li>Sharp Shooter - 1500</li>
-                            <li>Hunter - 3000</li>
-                            <li>Warlord - 6000</li>
-                            <li>Legend - 10000</li>
-                            <li>Mythic Slayer - 15000</li>
-                        </ul>
-
-                    </div>
-
-                    <div class="col-md-6">
-
-                        <h6><i class="bi bi-controller text-success me-2"></i>Matches Played</h6>
-
-                        <ul class="mb-3">
-                            <li>First Steps - 50</li>
-                            <li>Squad Regular - 150</li>
-                            <li>Community Member - 300</li>
-                            <li>Loyal Tjommie - 600</li>
-                            <li>Veteran Tjommie - 1000</li>
-                        </ul>
-
-                        <h6><i class="bi bi-stars text-primary me-2"></i>Top 10 Finishes</h6>
-
-                        <ul>
-                            <li>Reliable - 50</li>
-                            <li>Dependable - 150</li>
-                            <li>Consistent - 400</li>
-                            <li>Elite - 800</li>
-                            <li>Unstoppable - 1500</li>
-                        </ul>
-
-                    </div>
-
-                </div>
-
-            </div>
+            <span class="token">
+                <i class="bi bi-bullseye section-icon"></i>
+                Top 10: 50 / 150 / 400 / 800 / 1500
+            </span>
 
         </div>
 
