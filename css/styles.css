@@ -1,0 +1,334 @@
+/* The Fortnite Hideout
+   Bootstrap 5.3 does the layout. This file adds the gamer look: neon accents,
+   hex player icons, a HUD-style nav bar and two themes (dark is the hero, light is the day mode). */
+
+/* ---------- Light theme: pale lavender with violet and cyan accents ---------- */
+:root,
+[data-bs-theme="light"] {
+  --bs-body-font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bs-body-font-size: 1.0625rem;
+  --bs-body-bg: #eceffa;
+  --bs-body-bg-rgb: 236, 239, 250;
+  --bs-body-color: #151a2e;
+  --bs-body-color-rgb: 21, 26, 46;
+  --bs-heading-color: #0d1226;
+  --bs-secondary-color: #3e4663;
+  --bs-border-color: rgba(70, 60, 160, 0.2);
+
+  --hx-display: "Chakra Petch", "Inter", system-ui, sans-serif;
+  --hx-card: #ffffff;
+  --hx-card-edge: rgba(91, 52, 214, 0.22);
+  --hx-shadow: 0 10px 28px rgba(60, 50, 150, 0.12);
+  --hx-track: rgba(91, 52, 214, 0.14);
+  --hx-grid: rgba(91, 52, 214, 0.06);
+
+  --hx-b1: #8f73ff;
+  --hx-b2: #3ad0e8;
+  --hx-b3: #ff7ab8;
+  --hx-b4: #8f73ff;
+  --hx-blob-opacity: 0.22;
+  --hx-blur: 100px;
+
+  --hx-g1: #5b34d6;
+  --hx-g2: #0b86a8;
+  --hx-g3: #d99a00;
+
+  --hx-accent: #5b34d6;
+  --hx-gold: #8a5a00;
+  --hx-act1: #5b34d6;
+  --hx-act2: #0b7fa0;
+  --hx-act-text: #ffffff;
+
+  --hx-nav: #ffffff;
+  --hx-nav-link: #3e4663;
+  --hx-nav-link-hover: #0d1226;
+  --hx-nav-shadow: 0 10px 28px rgba(60, 50, 150, 0.16);
+}
+
+/* ---------- Dark theme: near-black navy with neon violet, cyan and gold ---------- */
+[data-bs-theme="dark"] {
+  --bs-body-bg: #0a0d18;
+  --bs-body-bg-rgb: 10, 13, 24;
+  --bs-body-color: #eaf0ff;
+  --bs-body-color-rgb: 234, 240, 255;
+  --bs-heading-color: #ffffff;
+  --bs-secondary-color: #aeb8d8;
+  --bs-border-color: rgba(130, 140, 255, 0.22);
+  color-scheme: dark;
+
+  --hx-card: #111628;
+  --hx-card-edge: rgba(130, 140, 255, 0.28);
+  --hx-shadow: 0 0 0 1px rgba(130, 140, 255, 0.06), 0 10px 30px rgba(0, 0, 0, 0.5);
+  --hx-track: rgba(255, 255, 255, 0.12);
+  --hx-grid: rgba(130, 140, 255, 0.06);
+
+  --hx-b1: #6d4cff;
+  --hx-b2: #0fb5d6;
+  --hx-b3: #c0307a;
+  --hx-b4: #6d4cff;
+  --hx-blob-opacity: 0.24;
+  --hx-blur: 110px;
+
+  --hx-g1: #a78bff;
+  --hx-g2: #22d3ee;
+  --hx-g3: #ffd23f;
+
+  --hx-accent: #22d3ee;
+  --hx-gold: #ffd23f;
+  --hx-act1: #a78bff;
+  --hx-act2: #22d3ee;
+  --hx-act-text: #0a0d18;
+
+  --hx-nav: #111628;
+  --hx-nav-link: #c4cbe6;
+  --hx-nav-link-hover: #ffffff;
+  --hx-nav-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 6rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* A faint game-map grid behind everything */
+body {
+  background-image:
+    linear-gradient(var(--hx-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hx-grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+  transition: background-color 0.4s, color 0.4s;
+}
+@media (prefers-reduced-motion: reduce) { body { transition: none; } }
+
+/* Clearer, sturdier text */
+.lead { font-weight: 400; }
+.small, small { font-size: 0.9375rem; }
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6,
+.display-3, .display-4, .display-5, .display-6 {
+  font-family: var(--hx-display);
+  font-weight: 700;
+}
+h1, .display-3, .display-6, h2.h2 { text-transform: uppercase; letter-spacing: 0.02em; }
+.display-5 { font-variant-numeric: tabular-nums; }
+.text-uppercase { font-family: var(--hx-display); font-weight: 600; letter-spacing: 0.08em; }
+
+/* Side gutter of at least 16px, clear of phone edges */
+.container {
+  --bs-gutter-x: 2rem;
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+
+/* ---------- Soft neon glow behind the page ---------- */
+.hx-blobs { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.hx-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(var(--hx-blur));
+  opacity: var(--hx-blob-opacity);
+  animation: hx-float 24s ease-in-out infinite;
+}
+.hx-b1 { width: 46vmax; height: 46vmax; background: var(--hx-b1); top: -16vmax; left: -12vmax; }
+.hx-b2 { width: 38vmax; height: 38vmax; background: var(--hx-b2); top: 34vh; right: -16vmax; animation-delay: -8s; }
+.hx-b3 { width: 30vmax; height: 30vmax; background: var(--hx-b3); bottom: -16vmax; left: 20vw; animation-delay: -15s; }
+.hx-b4 { width: 26vmax; height: 26vmax; background: var(--hx-b4); top: -10vmax; right: 10vw; animation-delay: -4s; }
+@keyframes hx-float { 50% { transform: translate(3vmax, 2vmax) scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .hx-blob { animation: none; } }
+
+/* ---------- Cards: solid panels with a neon top edge ---------- */
+.card {
+  --bs-card-bg: var(--hx-card);
+  --bs-card-border-color: var(--hx-card-edge);
+  --bs-card-border-radius: 1rem;
+  --bs-card-inner-border-radius: 0.9rem;
+  --bs-card-spacer-y: 1.75rem;
+  --bs-card-spacer-x: 1.75rem;
+  overflow: hidden;
+  box-shadow: var(--hx-shadow);
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--hx-g1), var(--hx-g2));
+}
+@media (hover: hover) { .card:hover { border-color: var(--hx-accent); } }
+.hx-spot {
+  --bs-card-bg: transparent;
+  --bs-card-border-color: transparent;
+  background-image: linear-gradient(120deg, var(--hx-act1), var(--hx-act2));
+  color: var(--hx-act-text);
+}
+.hx-spot::before { display: none; }
+.hx-footer {
+  background: var(--hx-card);
+  border-top: 2px solid var(--hx-card-edge);
+}
+
+/* ---------- Theme button, logo and gradient touches ---------- */
+.hx-theme {
+  --bs-btn-color: var(--bs-body-color);
+  --bs-btn-hover-color: var(--bs-body-color);
+  --bs-btn-active-color: var(--bs-body-color);
+  --bs-btn-bg: var(--hx-card);
+  --bs-btn-hover-bg: var(--hx-card);
+  --bs-btn-active-bg: var(--hx-card);
+  --bs-btn-border-color: var(--hx-card-edge);
+  --bs-btn-hover-border-color: var(--hx-accent);
+  --bs-btn-active-border-color: var(--hx-accent);
+  --bs-btn-padding-x: 1.1rem;
+  --bs-btn-border-radius: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  font-family: var(--hx-display);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: var(--hx-shadow);
+}
+.hx-dot {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, var(--hx-g1), var(--hx-g2));
+}
+.hx-orb {
+  width: 2.9rem;
+  height: 3.2rem;
+  flex: none;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: linear-gradient(135deg, var(--hx-g1), var(--hx-g2));
+}
+.hx-brand {
+  font-family: var(--hx-display);
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bs-heading-color);
+}
+.hx-badge {
+  padding: 0.5em 1.1em;
+  font-family: var(--hx-display);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hx-act-text);
+  background-image: linear-gradient(120deg, var(--hx-act1), var(--hx-act2));
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+.hx-eyebrow { color: var(--hx-accent); }
+.hx-eyebrow::before { content: "// "; }
+.hx-grad {
+  background: linear-gradient(90deg, var(--hx-g1), var(--hx-g2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hx-gold { color: var(--hx-gold); }
+.hx-value { color: var(--hx-accent); font-family: var(--hx-display); font-weight: 700; }
+
+/* The goal bar looks like an XP bar */
+.progress {
+  --bs-progress-bg: var(--hx-track);
+  --bs-progress-height: 1.1rem;
+  --bs-progress-border-radius: 0.35rem;
+}
+.progress-bar {
+  min-width: 0.5rem;
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 18px, rgba(0, 0, 0, 0.28) 18px 20px),
+    linear-gradient(90deg, var(--hx-g1), var(--hx-g2), var(--hx-g3));
+}
+
+/* ---------- Player icons: hexagons ---------- */
+.hx-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 3rem;
+  height: 3.3rem;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  color: #fff;
+  font-family: var(--hx-display);
+  font-weight: 700;
+}
+.hx-avatar.xl { width: 4.5rem; height: 5rem; font-size: 1.75rem; }
+.hx-avatar.sm { width: 1.75rem; height: 1.95rem; font-size: 0.8rem; }
+.hx-rank { min-width: 2rem; font-family: var(--hx-display); }
+
+/* ---------- "Full ranking" dropdown ---------- */
+.hx-sum {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--hx-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bs-secondary-color);
+}
+.hx-sum::-webkit-details-marker { display: none; }
+.hx-sum::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.25rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+details[open] > .hx-sum::after { transform: rotate(-135deg); }
+
+/* ---------- Navigation: a HUD bar with slanted active tab ---------- */
+.hx-nav {
+  top: calc(env(safe-area-inset-top, 0px) + 0.5rem);
+  background: transparent;
+  --bs-nav-link-color: var(--hx-nav-link);
+  --bs-nav-link-hover-color: var(--hx-nav-link-hover);
+  --bs-nav-pills-link-active-color: var(--hx-act-text);
+  --bs-nav-pills-border-radius: 0.5rem;
+  --bs-nav-link-padding-y: 0.65rem;
+}
+.hx-nav .nav {
+  margin: 0;
+  padding: 0.35rem !important;
+  background: var(--hx-nav);
+  border: 1px solid var(--hx-card-edge);
+  border-bottom: 3px solid var(--hx-accent);
+  border-radius: 0.9rem;
+  box-shadow: var(--hx-nav-shadow);
+}
+.hx-nav .nav-link { font-family: var(--hx-display); letter-spacing: 0.06em; text-transform: uppercase; transition: background-color 0.2s, color 0.2s; }
+.hx-nav .nav-link:not(.active):hover { background-color: var(--hx-track); }
+.hx-nav .nav-link.active {
+  background-color: transparent;
+  background-image: linear-gradient(120deg, var(--hx-act1), var(--hx-act2));
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+.hx-ico { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* On mobile the bar sits along the bottom of the screen */
+@media (max-width: 991.98px) {
+  .hx-nav {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  body { padding-bottom: 6rem; }
+}

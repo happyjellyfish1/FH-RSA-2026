@@ -1,0 +1,88 @@
+{
+  "_note": "MOCK-UP DATA. Replace with your members' real Zero Build stats. Fields starting with _ are ignored.",
+  "updated": "2026-11-27",
+  "communityGoal": {
+    "title": "3,500 Crown Wins Together",
+    "metric": "crownWins",
+    "target": 3500
+  },
+  "players": [
+    {
+      "name": "MaxineDT",
+      "colour": "#6b5ba6",
+      "wins": 11,
+      "crownWins": 4,
+      "top10": 51,
+      "top25": 70,
+      "matches": 107,
+      "avgElims": 2.9,
+      "elims": 304,
+      "seasonLevel": 77
+    },
+    {
+      "name": "StormChaser",
+      "colour": "#3f8a76",
+      "wins": 14,
+      "crownWins": 6,
+      "top10": 48,
+      "top25": 72,
+      "matches": 112,
+      "avgElims": 2.6,
+      "elims": 291,
+      "seasonLevel": 73
+    },
+    {
+      "name": "LlamaLegend",
+      "colour": "#b4574a",
+      "wins": 8,
+      "crownWins": 3,
+      "top10": 40,
+      "top25": 58,
+      "matches": 96,
+      "avgElims": 3.4,
+      "elims": 326,
+      "seasonLevel": 70
+    },
+    {
+      "name": "CrownHunter",
+      "colour": "#4a74b0",
+      "wins": 7,
+      "crownWins": 2,
+      "top10": 44,
+      "top25": 66,
+      "matches": 118,
+      "avgElims": 2.2,
+      "elims": 260,
+      "seasonLevel": 64
+    },
+    {
+      "name": "NightOwlZA",
+      "colour": "#a37a3a",
+      "wins": 3,
+      "crownWins": 1,
+      "top10": 19,
+      "top25": 41,
+      "matches": 84,
+      "avgElims": 1.8,
+      "elims": 151,
+      "seasonLevel": 58
+    }
+  ],
+  "events": [
+    {
+      "date": "Saturday, 8:00 pm",
+      "title": "Saturday Showdown",
+      "info": "Team A vs Team B. Most wins in 10 matches takes the trophy."
+    },
+    {
+      "date": "Sunday to Friday",
+      "title": "Elim Challenge",
+      "info": "Highest average eliminations over 5 matches."
+    },
+    {
+      "date": "Next weekend",
+      "title": "Crown Hunt",
+      "info": "First squad to 5 combined wins."
+    }
+  ]
+}
