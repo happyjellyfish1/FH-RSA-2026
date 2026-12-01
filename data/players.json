@@ -42,6 +42,18 @@
 "avgElims": 3.4,
 "elims": 688,
 "seasonLevel": 107
+},
+    {
+"name": "KiryBadulian4",
+"colour": "#C18862",
+"wins": 92,
+"crownWins": 45,
+"top10": 203,
+"top25": 256,
+"matches": 277,
+"avgElims": 3.1,
+"elims": 855,
+"seasonLevel": 189
 }
   ],
   "events": [
