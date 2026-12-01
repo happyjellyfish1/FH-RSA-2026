@@ -18,6 +18,18 @@
       "avgElims": 3.6,
       "elims": 805,
       "seasonLevel": 119
+    },
+     {
+      "name": "steelassasin110",
+      "colour": "#000080",
+      "wins": 71,
+      "crownWins": 28,
+      "top10": 177,
+      "top25": 217,
+      "matches": 244,
+      "avgElims": 5.0,
+      "elims": 1220,
+      "seasonLevel": 136
     }
   ],
   "events": [
