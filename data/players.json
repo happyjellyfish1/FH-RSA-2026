@@ -30,7 +30,19 @@
       "avgElims": 5.0,
       "elims": 1220,
       "seasonLevel": 136
-    }
+    },
+    {
+"name": "moving_Meat14",
+"colour": "#A35046 ",
+"wins": 29,
+"crownWins": 12,
+"top10": 129,
+"top25": 168,
+"matches": 204,
+"avgElims": 3.4,
+"elims": 688,
+"seasonLevel": 107
+}
   ],
   "events": [
     {
