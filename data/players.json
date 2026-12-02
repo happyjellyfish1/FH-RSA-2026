@@ -54,7 +54,31 @@
 "avgElims": 3.1,
 "elims": 855,
 "seasonLevel": 189
-}
+},
+  {
+    "name": "cenedrag",
+    "colour": "#8f4f8f",
+    "wins": 38,
+    "crownWins": 26,
+    "top10": 94,
+    "top25": 133,
+    "matches": 172,
+    "avgElims": 4.2,
+    "elims": 707,
+    "seasonLevel": 110
+  },
+  {
+    "name": "MaxineDT",
+    "colour": "#6b5ba6",
+    "wins": 20,
+    "crownWins": 10,
+    "top10": 101,
+    "top25": 137,
+    "matches": 199,
+    "avgElims": 3.2,
+    "elims": 620,
+    "seasonLevel": 131
+  }
   ],
   "events": [
     {
