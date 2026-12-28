@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" data-bs-theme="light">
-<head>
+  <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Fortnite Hideout Dashboard</title>
@@ -28,7 +28,17 @@
 </head>
 <body>
 
-  <div class="hx-blobs" aria-hidden="true"><span class="hx-blob hx-b1"></span><span class="hx-blob hx-b2"></span><span class="hx-blob hx-b3"></span><span class="hx-blob hx-b4"></span></div>
+  <!-- Infinity loop (drawn by hand, reused as dividers, backdrop and badges) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="hx-grad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#22e0ff"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#ffb400"/>
+      </linearGradient>
+      <symbol id="hx-inf" viewBox="0 0 24 24"><path d="M12 12 C14 9 16.5 7.5 18.5 7.5 C21 7.5 22.5 9.5 22.5 12 C22.5 14.5 21 16.5 18.5 16.5 C16.5 16.5 14 15 12 12 C10 9 7.5 7.5 5.5 7.5 C3 7.5 1.5 9.5 1.5 12 C1.5 14.5 3 16.5 5.5 16.5 C7.5 16.5 10 15 12 12 Z"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="hx-blobs" aria-hidden="true"><svg class="hx-bg-inf" viewBox="0 0 24 24"><use href="#hx-inf"/></svg><span class="hx-blob hx-b1"></span><span class="hx-blob hx-b2"></span><span class="hx-blob hx-b3"></span><span class="hx-blob hx-b4"></span></div>
 
   <!-- Theme switch: on its own row above the logo -->
   <div class="container pt-3 pb-2 d-flex justify-content-end">
@@ -43,6 +53,7 @@
       <span class="hx-orb" aria-hidden="true"></span>
       <div class="hx-brand">The Fortnite Hideout</div>
       <span class="badge hx-badge">Community Hub</span>
+      <span class="hx-season"><svg class="hx-inf" viewBox="0 0 24 24" aria-hidden="true"><use href="#hx-inf"/></svg><span data-season>Infinite – Season 1</span></span>
     </div>
   </header>
 
@@ -80,9 +91,13 @@
       The stats could not be loaded right now. Please try again later.
     </div>
 
+    <div id="hx-loader" class="hx-loader" role="status" aria-label="Loading stats">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="100" d="M12 12 C14 9 16.5 7.5 18.5 7.5 C21 7.5 22.5 9.5 22.5 12 C22.5 14.5 21 16.5 18.5 16.5 C16.5 16.5 14 15 12 12 C10 9 7.5 7.5 5.5 7.5 C3 7.5 1.5 9.5 1.5 12 C1.5 14.5 3 16.5 5.5 16.5 C7.5 16.5 10 15 12 12 Z"/></svg>
+    </div>
+
     <!-- HOME -->
     <section id="home" class="pt-5">
-      <p class="text-uppercase fw-semibold small hx-eyebrow mb-2">Current Season | Zero Build</p>
+      <p class="text-uppercase fw-semibold small hx-eyebrow mb-2"><span data-season>Infinite – Season 1</span> | Zero Build</p>
       <h1 class="display-3 mb-3"><span class="hx-grad">Welcome</span> to the Hideout!</h1>
       <p class="lead mb-1">A South African Fortnite crew chasing Victory Royales, big laughs and squad moments.</p>
       <p id="updated" class="small text-secondary mb-4"></p>
@@ -90,11 +105,6 @@
       <div class="card mb-5">
         <div class="card-body">
           <div id="totals-row" class="row g-4">
-            <div id="stat-crownWins" class="col-6 col-lg">
-              <div class="text-uppercase small fw-semibold text-secondary">Crown Wins</div>
-              <div id="total-crownWins" class="display-5 fw-medium hx-gold">0</div>
-              <div class="small text-secondary">Wins while holding the Crown</div>
-            </div>
             <div id="stat-wins" class="col-6 col-lg">
               <div class="text-uppercase small fw-semibold text-secondary">Victory Royales</div>
               <div id="total-wins" class="display-5 fw-medium">0</div>
@@ -127,6 +137,25 @@
         </div>
       </div>
 
+      <!-- Infinite Run stats: kept apart from the normal stats above -->
+      <div id="infinite-block" class="card mb-5" hidden>
+        <div class="card-body">
+          <p class="text-uppercase fw-semibold small text-secondary mb-3">Infinite Runs</p>
+          <div class="row g-4">
+            <div id="stat-streak" class="col-6">
+              <div class="text-uppercase small fw-semibold text-secondary">Infinite streak</div>
+              <div id="total-streak" class="display-5 fw-medium">0</div>
+              <div class="small text-secondary">Longest win streak in the group</div>
+            </div>
+            <div id="stat-infElims" class="col-6">
+              <div class="text-uppercase small fw-semibold text-secondary">Infinites eliminated</div>
+              <div id="total-infElims" class="display-5 fw-medium">0</div>
+              <div class="small text-secondary">Streaks ended by the group</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <h2 class="h2 fw-bold">In the lead</h2>
       <p class="text-secondary mb-4">Who is out front right now.</p>
       <div id="leads-grid" class="row g-4"></div>
@@ -134,6 +163,7 @@
 
     <!-- EVENTS -->
     <section id="events" class="pt-5 mt-5">
+      <div class="hx-divider" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#hx-inf"/></svg></div>
       <h2 class="display-6 fw-bold">Events</h2>
       <p class="text-secondary mb-4">Added by the group. Teams only play here, squad against squad.</p>
       <div id="events-grid" class="row g-4"></div>
@@ -141,7 +171,8 @@
 
     <!-- AWARDS -->
     <section id="awards" class="pt-5 mt-5">
-      <p class="text-uppercase fw-semibold small hx-eyebrow mb-2">Current Season | Zero Build</p>
+      <div class="hx-divider" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#hx-inf"/></svg></div>
+      <p class="text-uppercase fw-semibold small hx-eyebrow mb-2"><span data-season>Infinite – Season 1</span> | Zero Build</p>
       <h2 class="display-6 fw-bold">Monthly awards</h2>
       <p class="text-secondary mb-4">Ranked on percentages and averages, so anyone can take the lead. Resets each month or when a new season starts.</p>
       <div id="spotlight" class="card hx-spot mb-4" hidden></div>
@@ -150,9 +181,18 @@
 
     <!-- RECORDS -->
     <section id="records" class="pt-5 mt-5">
+      <div class="hx-divider" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#hx-inf"/></svg></div>
       <h2 class="display-6 fw-bold">Hall of fame</h2>
       <p class="text-secondary mb-4">Running totals for the grinders.</p>
       <div id="records-grid" class="row g-4"></div>
+
+      <!-- Infinite Runs: separate from the normal Hall of fame -->
+      <div id="infinite-section" class="mt-5" hidden>
+        <div class="hx-divider" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#hx-inf"/></svg></div>
+        <h2 class="display-6 fw-bold">Infinite Runs</h2>
+        <p class="text-secondary mb-4">Win, drop straight into the next match and keep the streak alive. Kept separate from the normal stats.</p>
+        <div id="infinite-grid" class="row g-4"></div>
+      </div>
     </section>
 
   </main>
