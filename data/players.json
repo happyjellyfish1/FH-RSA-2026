@@ -9,10 +9,10 @@
   },
   "players": [],
   "events": [
-    /*{
-      "date": "Next weekend",
-      "title": "Run Challenge",
-      "info": "First squad to land a 5-win Infinite Run."
-    }*/
+    {
+      "date": "Monday",
+      "title": "Mastery Mondays",
+      "info": "2x sprite XP, 2x sprite dust and extra sprite chest spawns."
+    }
   ]
 }
