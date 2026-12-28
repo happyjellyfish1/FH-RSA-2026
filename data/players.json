@@ -1,90 +1,18 @@
 {
-  "_note": "Add your data. Fields starting with _ are ignored.",
-  "updated": "2026-11-30",
+  "_note": "Events, community goal and seasonTitle are read from here. Players are read from your Google Sheet when SHEET_CSV_URL is set in js/app.js; the players below are only used when it is empty or unreachable. Fields starting with _ are ignored.",
+  "seasonTitle": "Infinite – Season 1",
+  "updated": "2026-11-27",
   "communityGoal": {
-    "title": "3,500 Crown Wins Together",
-    "metric": "crownWins",
-    "target": 3500
+    "title": "5000 Victory Royales Together",
+    "metric": "wins",
+    "target": 5000
   },
-  "players": [
-    {
-      "name": "JaqLeQuack",
-      "colour": "#FFB7C5",
-      "wins": 40,
-      "crownWins": 15,
-      "top10": 137,
-      "top25": 185,
-      "matches": 229,
-      "avgElims": 3.6,
-      "elims": 805,
-      "seasonLevel": 119
-    },
-     {
-      "name": "steelassasin110",
-      "colour": "#000080",
-      "wins": 71,
-      "crownWins": 28,
-      "top10": 177,
-      "top25": 217,
-      "matches": 244,
-      "avgElims": 5.0,
-      "elims": 1220,
-      "seasonLevel": 136
-    },
-    {
-"name": "moving_Meat14",
-"colour": "#A35046 ",
-"wins": 29,
-"crownWins": 12,
-"top10": 129,
-"top25": 168,
-"matches": 204,
-"avgElims": 3.4,
-"elims": 688,
-"seasonLevel": 107
-},
-    {
-"name": "KiryBadulian4",
-"colour": "#C18862",
-"wins": 92,
-"crownWins": 45,
-"top10": 203,
-"top25": 256,
-"matches": 277,
-"avgElims": 3.1,
-"elims": 855,
-"seasonLevel": 189
-},
-  {
-    "name": "cenedrag",
-    "colour": "#8f4f8f",
-    "wins": 38,
-    "crownWins": 26,
-    "top10": 94,
-    "top25": 133,
-    "matches": 172,
-    "avgElims": 4.2,
-    "elims": 707,
-    "seasonLevel": 110
-  },
-  {
-    "name": "MaxineDT",
-    "colour": "#6b5ba6",
-    "wins": 20,
-    "crownWins": 10,
-    "top10": 101,
-    "top25": 137,
-    "matches": 199,
-    "avgElims": 3.2,
-    "elims": 620,
-    "seasonLevel": 131
-  }
-  ],
+  "players": [],
   "events": [
-    {
-      "date": "Saturday, December 5",
-      "title": "Fortnite’s Out of Time live event ",
-      "_info": ""
-    }
+    /*{
+      "date": "Next weekend",
+      "title": "Run Challenge",
+      "info": "First squad to land a 5-win Infinite Run."
+    }*/
   ]
 }
